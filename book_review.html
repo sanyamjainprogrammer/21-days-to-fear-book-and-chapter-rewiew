@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Review: 21 Days of Fear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcfbf9;
+            --paper-color: #ffffff;
+            --text-primary: #2c2a29;
+            --text-secondary: #5c5956;
+            --accent-color: #8b3a2b; /* Deep terracotta */
+            --accent-light: #f7f1ee;
+            --border-color: #e6e2de;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .page-container {
+            max-width: 210mm; /* A4 width */
+            min-height: 297mm; /* A4 height */
+            margin: 0 auto;
+            background-color: var(--paper-color);
+            padding: 20mm;
+            box-shadow: var(--shadow);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        /* Header action button */
+        .no-print {
+            text-align: right;
+            margin-bottom: 20px;
+            max-width: 210mm;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-print {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-print:hover {
+            background-color: #702e22;
+        }
+
+        /* Book Header */
+        .book-header {
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            align-items: end;
+        }
+
+        .title-area h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .title-area .author {
+            font-size: 18px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .book-meta {
+            background-color: var(--accent-light);
+            padding: 12px 16px;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent-color);
+            font-size: 13px;
+        }
+
+        .meta-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .meta-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .rating {
+            color: #d4af37; /* Gold */
+            letter-spacing: 2px;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Quote box */
+        .quote-box {
+            background-color: var(--accent-light);
+            border-left: 4px solid var(--accent-color);
+            padding: 16px 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--text-primary);
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .quote-box cite {
+            display: block;
+            margin-top: 8px;
+            font-family: 'Inter', sans-serif;
+            font-style: normal;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: right;
+            letter-spacing: 0.5px;
+        }
+
+        /* Key takeaways list */
+        ul.takeaways {
+            list-style: none;
+        }
+
+        ul.takeaways li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        ul.takeaways li::before {
+            content: "▪";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* 21-Day Reflection boxes */
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .reflection-card {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .reflection-card h4 {
+            font-size: 13px;
+            color: var(--accent-color);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .reflection-card p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        /* Footer */
+        .review-footer {
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+
+            .no-print {
+                display: none;
+            }
+
+            .page-container {
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+                width: 100%;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print">
+        <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+
+    <div class="page-container">
+        <!-- Header -->
+        <header class="book-header">
+            <div class="title-area">
+                <h1>21 Days of Fear</h1>
+                <div class="author">A Transformative Journey Through Courage & Uncertainty</div>
+            </div>
+            <div class="book-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Rating:</span>
+                    <span class="rating">★★★★★</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Genre:</span>
+                    <span>Self-Discovery / Psychology</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Completed:</span>
+                    <span>December 2026</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Section -->
+        <section>
+            <h2>Book Summary</h2>
+            <p>
+                <em>21 Days of Fear</em> is an insightful exploration into the psychological mechanics of fear, anxiety, and personal limitation. Rather than preaching toxic positivity or the complete eradication of fear, the book presents a structured, daily immersion framework designed to help readers befriend their fears, dismantle limiting narratives, and build profound emotional resilience over a transformative 3-week period.
+            </p>
+        </section>
+
+        <!-- Quote -->
+        <div class="quote-box">
+            "Courage is not the absence of fear, but the quiet determination to walk forward with trembling hands."
+            <cite>— 21 Days of Fear</cite>
+        </div>
+
+        <!-- Key Takeaways & Core Lessons -->
+        <section>
+            <h2>Key Takeaways</h2>
+            <div class="grid-2">
+                <div>
+                    <ul class="takeaways">
+                        <li><strong>Fear as a Compass:</strong> Resistance and dread often highlight the exact areas where our greatest growth awaits.</li>
+                        <li><strong>The 3-Second Rule:</strong> Hesitation breeds paralysis; acting within micro-moments bypasses overthinking.</li>
+                        <li><strong>Body Awareness:</strong> Fear manifests physically long before it registers mentally. Grounding halts the spiral.</li>
+                    </ul>
+                </div>
+                <div>
+                    <ul class="takeaways">
+                        <li><strong>Narrative Re-authoring:</strong> Separating catastrophic fiction from objective reality neutralizes anxiety.</li>
+                        <li><strong>Micro-Exposures:</strong> Gradual, daily confrontation builds psychological immunity to stress.</li>
+                        <li><strong>Self-Compassion:</strong> Healing requires patience, treating setbacks as data points rather than failures.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 21-Day Framework Reflection -->
+        <section>
+            <h2>The 21-Day Journey Framework</h2>
+            <p>The book's structure encourages breaking down insurmountable anxieties into daily, actionable focus areas:</p>
+            <div class="reflection-grid">
+                <div class="reflection-card">
+                    <h4>Phase 1: Awareness (Days 1–7)</h4>
+                    <p>Mapping internal triggers, identifying core fears, and observing physical stress responses without judgment.</p>
+                </div>
+                <div class="reflection-card">
+                    <h4>Phase 2: Confrontation (Days 8–14)</h4>
+                    <p>Stepping directly into minor discomforts, questioning assumptions, and dismantling avoidance habits.</p>
+                </div>
+                <div class="reflection-card">
+                    <h4>Phase 3: Integration (Days 15–21)</h4>
+                    <p>Consolidating resilience practices into daily routines and establishing lifelong emotional boundaries.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Reflection / Notes -->
+        <section>
+            <h2>Personal Reflection & Notes</h2>
+            <p>
+                Reading <em>21 Days of Fear</em> shifted my perspective on how I handle uncertainty. The daily exercises force an honest reckoning with avoidance behaviors. The most impactful realization is that anxiety loses its grip the moment it is brought into conscious awareness and examined objectively. A must-read guide for anyone looking to step past comfort zones.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="review-footer">
+            <span>Reviewed with Claude Code</span>
+            <span>21 Days of Fear • Book Review</span>
+        </footer>
+    </div>
+
+</body>
+</html>

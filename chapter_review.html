@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter Review Template — 21 Days of Fear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f5f3f0;
+            --paper-color: #ffffff;
+            --ink: #1f1e1d;
+            --ink-light: #4a4947;
+            --muted: #8a8885;
+            --accent: #8b3a2b;
+            --accent-light: #f7f1ee;
+            --line-color: #d4d1cc;
+            --border-color: #e6e2de;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 30px 15px;
+        }
+
+        .no-print {
+            max-width: 210mm;
+            margin: 0 auto 20px;
+            text-align: right;
+        }
+
+        .btn-print {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .btn-print:hover { background: #702e22; }
+
+        .page {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: var(--paper-color);
+            padding: 20mm;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border-radius: 4px;
+        }
+
+        /* ===== HEADER ===== */
+        .chapter-header {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .chapter-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            font-size: 13px;
+        }
+
+        .meta-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .meta-line {
+            height: 22px;
+            border-bottom: 1px solid var(--line-color);
+            min-width: 140px;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+
+        /* ===== WRITING LINES ===== */
+        .writing-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .writing-line {
+            height: 28px;
+            border-bottom: 1px solid var(--line-color);
+            position: relative;
+        }
+
+        .writing-line::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        /* Small lines for lists */
+        .compact-lines .writing-line { height: 22px; }
+
+        /* ===== RATING STARS (blank) ===== */
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .stars-blank {
+            display: flex;
+            gap: 8px;
+            font-size: 22px;
+            color: var(--line-color);
+            letter-spacing: 2px;
+        }
+
+        /* ===== CHECKBOXES ===== */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--ink-light);
+        }
+
+        .checkbox-box {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--line-color);
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        /* ===== QUOTE BOX ===== */
+        .quote-area {
+            border-left: 3px solid var(--accent);
+            background: var(--accent-light);
+            padding: 14px 16px;
+            border-radius: 0 4px 4px 0;
+            min-height: 60px;
+        }
+
+        /* ===== KEY TAKEAWAYS - numbered ===== */
+        .takeaway-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .takeaway-item {
+            display: flex;
+            gap: 12px;
+        }
+
+        .takeaway-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent);
+            min-width: 36px;
+            text-align: center;
+            padding-top: 2px;
+        }
+
+        .takeaway-lines {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* ===== ACTION ITEMS ===== */
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .action-item .checkbox-box { margin-top: 4px; }
+
+        /* ===== FOOTER ===== */
+        .page-footer {
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .footer-left { display: flex; gap: 24px; }
+        .footer-left span { display: flex; align-items: center; gap: 6px; }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            body { background: none; padding: 0; }
+            .no-print { display: none; }
+            .page { box-shadow: none; padding: 0; margin: 0; width: 100%; min-height: auto; }
+            .writing-line { border-bottom-color: #999; }
+            .meta-line { border-bottom-color: #999; }
+            .stars-blank { color: #999; }
+            .checkbox-box { border-color: #999; }
+            .section-title { border-bottom-color: #999; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print">
+        <button class="btn-print" onclick="window.print()">🖨️ Print Chapter Template</button>
+    </div>
+
+    <div class="page">
+        <!-- Header -->
+        <header class="chapter-header">
+            <h1>Chapter Review</h1>
+            <div class="meta-row">
+                <div class="meta-field">
+                    <span class="meta-label">Book</span>
+                    <div class="meta-line" style="min-width: 180px;"></div>
+                </div>
+                <div class="meta-field">
+                    <span class="meta-label">Chapter / Day</span>
+                    <div class="meta-line" style="min-width: 100px;"></div>
+                </div>
+                <div class="meta-field">
+                    <span class="meta-label">Date</span>
+                    <div class="meta-line" style="min-width: 100px;"></div>
+                </div>
+                <div class="meta-field">
+                    <span class="meta-label">Pages</span>
+                    <div class="meta-line" style="min-width: 80px;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Rating -->
+        <section class="section">
+            <h2 class="section-title">Overall Rating</h2>
+            <div class="rating-row">
+                <div class="stars-blank" aria-label="Rating">☆☆☆☆☆</div>
+                <span style="font-size:13px; color:var(--muted);">/ 5</span>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="section">
+            <h2 class="section-title">Chapter Summary</h2>
+            <div class="writing-lines" style="gap: 12px;">
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+            </div>
+        </section>
+
+        <!-- Key Concepts / Definitions -->
+        <section class="section">
+            <h2 class="section-title">Key Concepts & Definitions</h2>
+            <div class="writing-lines compact-lines">
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+            </div>
+        </section>
+
+        <!-- Favorite Quote -->
+        <section class="section">
+            <h2 class="section-title">Favorite Quote / Passage</h2>
+            <div class="quote-area writing-lines" style="gap: 10px;">
+                <div class="writing-line" style="border-bottom-color: var(--line-color);"></div>
+                <div class="writing-line" style="border-bottom-color: var(--line-color);"></div>
+                <div style="text-align:right; margin-top:4px;">
+                    <span style="font-size:12px; color:var(--muted);">Page: </span>
+                    <span class="meta-line" style="display:inline-block; min-width:60px; vertical-align:middle;"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Takeaways (numbered) -->
+        <section class="section">
+            <h2 class="section-title">Key Takeaways</h2>
+            <div class="takeaway-list">
+                <div class="takeaway-item">
+                    <span class="takeaway-num">01</span>
+                    <div class="takeaway-lines">
+                        <div class="writing-line"></div>
+                        <div class="writing-line"></div>
+                    </div>
+                </div>
+                <div class="takeaway-item">
+                    <span class="takeaway-num">02</span>
+                    <div class="takeaway-lines">
+                        <div class="writing-line"></div>
+                        <div class="writing-line"></div>
+                    </div>
+                </div>
+                <div class="takeaway-item">
+                    <span class="takeaway-num">03</span>
+                    <div class="takeaway-lines">
+                        <div class="writing-line"></div>
+                        <div class="writing-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What Resonated / Questions -->
+        <section class="section">
+            <h2 class="section-title">What Resonated / Questions</h2>
+            <div class="writing-lines" style="gap: 12px;">
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+                <div class="writing-line"></div>
+            </div>
+        </section>
+
+        <!-- Action Items / Application -->
+        <section class="section">
+            <h2 class="section-title">Action Items — Apply This Week</h2>
+            <div class="action-item">
+                <div class="checkbox-box"></div>
+                <div class="writing-line" style="flex:1; height:24px;"></div>
+            </div>
+            <div class="action-item">
+                <div class="checkbox-box"></div>
+                <div class="writing-line" style="flex:1; height:24px;"></div>
+            </div>
+            <div class="action-item">
+                <div class="checkbox-box"></div>
+                <div class="writing-line" style="flex:1; height:24px;"></div>
+            </div>
+            <div class="action-item">
+                <div class="checkbox-box"></div>
+                <div class="writing-line" style="flex:1; height:24px;"></div>
+            </div>
+        </section>
+
+        <!-- Mood / Reflection Checkboxes -->
+        <section class="section">
+            <h2 class="section-title">How This Chapter Made Me Feel</h2>
+            <div class="checkbox-grid">
+                <label class="checkbox-item"><div class="checkbox-box"></div> Challenged</label>
+                <label class="checkbox-item"><div class="checkbox-box"></div> Inspired</label>
+                <label class="checkbox-item"><div class="checkbox-box"></div> Uncomfortable</label>
+                <label class="checkbox-item"><div class="checkbox-box"></div> Relieved</label>
+                <label class="checkbox-item"><div class="checkbox-box"></div> Curious</label>
+                <label class="checkbox-item"><div class="checkbox-box"></div> Resistant</label>
+                <label class="checkbox-item"><div class="checkbox-box"></div> Hopeful</label>
+                <label class="checkbox-item"><div class="checkbox-box"></div> __________</label>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+            <div class="footer-left">
+                <span>21 Days of Fear</span>
+                <span>Chapter Review Worksheet</span>
+            </div>
+            <span>Print multiple copies — one per chapter/day</span>
+        </footer>
+    </div>
+
+</body>
+</html>
